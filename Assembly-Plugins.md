@@ -1,5 +1,15 @@
 ## For C# Developers: How to Use - Assembly Plugin System.
 
+Unlike LuaCsForBarotrauma, the Assembly Loading System allows you to ship compiled assemblies/.dlls with your Steam Workshop addon.
+
+Benefits:
+- Allows the use of the ```[IgnoreAccessTo]``` attribute which allows you to bypass access restrictions (ie. private members) without reflection! All you need is a publicized assembly, which is included in the `Refs.zip` from a release.
+- Enhanced debugging since your IDE can link the assembly error to your code directly, showing you where your errors are.
+- Breakpoints and other IDE features work.
+- Allows you to ship your own dependencies! Have a Nuget package or library you want to use? Just include it in the same folder as your mod's dll. 
+- ~~Hot Reload!~~ (Coming Soon).
+---
+
 ### Steps
 1. Complete the [Project Setup Guide](https://github.com/MapleWheels/ModdingToolkit/wiki/%5BTutorial%5D-Setting-Up-Your-Mod-Project).
 
@@ -51,6 +61,7 @@ public class MyPlugin : IAssemblyPlugin
 
 ### Using MSBuild to Automate Building and Copying
 
+Note: If you don't want to use this, you will need to manually copy your dll from your project folder to the `/LocalMods/<yourmod>` folder in Barotrauma everytime you compile/make a change. 
 This assumes that you completed the setup process for MSBuild in the Setup Guide. All that is required is to modify the XML for the build task as show below:
 
 In addition to the tags from the [Setup Guide](https://github.com/MapleWheels/ModdingToolkit/wiki/%5BTutorial%5D-Setting-Up-Your-Mod-Project#part-3-setting-up-msbuild-to-copy-files-into-local-mods), these additional properties must be replaced:
