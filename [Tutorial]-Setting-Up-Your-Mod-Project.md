@@ -37,7 +37,12 @@ root-folder:
 - For the CLIENT project: Define the constant `CLIENT` in the *Define Constants* section.
 - For the SERVER project: Define the constant `SERVER` in the *Define Constants* section.
 
-6. *Optional:* If you make use of Git, grab a copy of the `.gitignore` from this repository and put it into your project. This will automatically blacklist appropriate files.
+6. Create and add the following;
+- Folder `<MyModName>/CSharp/Client` as LINKED FOLDER to `WindowsClient` project.
+- Folder `<MyModName>/CSharp/Shared` as LINKED FOLDER to BOTH projects.
+- Folder `<MyModName>/CSharp/Server` as LINKED FOLDER to `WindowsServer` project.
+
+7. *Optional:* If you make use of Git, grab a copy of the `.gitignore` from this repository and put it into your project. This will automatically blacklist appropriate files.
 
 
 #### Part 2: Setting up a debug build of Barotrauma
