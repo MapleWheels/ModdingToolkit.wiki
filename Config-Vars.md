@@ -175,7 +175,7 @@ void Initialize()
 
 ### For All Developers - Use-Cases and Functions Examples
 
-#### How To: Mod Profiles Using IConfigList
+#### How To: Mod Value Presets Using IConfigList
 
 
 ```csharp
