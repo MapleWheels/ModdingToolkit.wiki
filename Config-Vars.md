@@ -1,1 +1,146 @@
-TBC
+WIP TBC
+
+Configuration variables (ConfigVars or CVars) allow you to create named variables that are capable of;
+- Save/Load to/from disk; 
+- Network Synchronization and;
+- Being displayed in the Barotrauma Settings Menu *when in a lobby*.
+
+This allows you to easily add configuration variables to your mod with ease of use by your mod users. If you are only interested in the Networking 
+
+All configuration variables are stored under `<Game_Root>/Config/<ModName>/<ModName>.xml`. ModName is the sanitized version of the Mod Name value so they may not match.
+
+### For Lua Developers: How to Use - Config Variables (C# Developers look further down)
+
+#### NOTE: As Lua doesn't handle Generic method calls without mess, the only C# function you CANNOT use is `AddConfigEntry<T>()`, please make use of the helper extensions below. Everything else should follow the C# Config Var instructions further down (but written in Lua Syntax obviously).
+
+```lua
+-- Availability: CLIENT AND SERVER
+-- Simplest version
+local mySimpleVar = ConfigManager.AddConfigBool(
+    "MyVarName1",   -- [REQUIRED] Variable name
+    "MyModName",    -- [REQUIRED] Mod name, used for the config file name.
+    false           -- [REQUIRED] Default value.
+)
+
+-- Set your value
+mySimpleVar.Value = true
+
+-- Access your value
+print(mySimpleVar.Value)
+
+-- Save your value to file/disk
+ConfigManager.Save(mySimpleVar)
+
+-- Want to access it somewhere else?
+local myVar2 = ConfigManager.GetConfigMember("MyModName","MyVarName1")
+```
+
+### For C# Developers: How to Use - Config Variables
+
+To create a configuration var simply use the API as per the below examples. The API is defined in the `ConfigManager` class (in `/Client` and `/Shared`).
+
+You can manipulate these vars using the following Console Commands:
+
+- `cl_cfglistvars` : Lists all defined vars, their types and their values.
+- `cl_cfggetvar <ModName> <VarName>` : Prints out the data for this value.
+- `cl_cfgsetvar <ModName> <VarName> <NewValue>` : Sets the var to a new value (use quotes for entries with spaces)
+- `cl_cfgsaveall` : Saves all loaded vars to disk.
+
+
+#### Example:
+```csharp
+using ModdingToolkit.Config;
+//...
+void Initialize()
+{
+    // Availability: CLIENT AND SERVER
+    // Simplest verion
+    IConfigEntry<bool> mySimpleVar = ConfigManager.AddConfigEntry<bool>(
+        "MyVarName1",   // [REQUIRED] Variable name
+        "MyModName",    // [REQUIRED] Mod name, used for the config file name.
+        false           // [REQUIRED] Default value.
+    );
+    
+    //Set your value
+    mySimpleVar.Value = true;
+    //Access your value
+    LuaCsSetup.PrintCsMessage($"MySimpleVar={mySimpleVar.Value}");
+    //Save your value to file/disk
+    ConfigManager.Save(mySimpleVar);
+ }
+```
+
+#### More Examples:
+```csharp
+using ModdingToolkit.Config;
+//...
+void Initialize()
+{
+    // Availability: CLIENT AND SERVER
+    // T implements IConvertible: Primitive variable (bool, int, float, etc) and string, enum.
+    IConfigEntry<int> myConfigvar = ConfigManager.AddConfigEntry<int>(
+        "MyVarName2",    // [REQUIRED] Variable name
+        "MyModName",    // [REQUIRED] Mod name, used for the config file name.
+        10,             // [REQUIRED] Default value.
+        IConfigBase.Category.Gameplay,  // [OPTIONAL] Which menu in the settings should it appear under?
+        IConfigBase.NetworkSync.NoSync, // [OPTIONAL] Whether or not it should be synced between server and clients. IGNORED for IConfigControl.
+        // [OPTIONAL] Called whenever the value is sucessfully updated.
+        () =>                           
+        { 
+            LuaCsSetup.PrintCsMessage($"Value updated! Now: {myConfigVar.Value}") 
+        },
+        // [OPTIONAL] Predicate/Validation for a new value, returning false stops Var.Value from being changed. 
+        (newVal) =>                     
+        { 
+            return newVal > 20; 
+        }
+    );
+    
+    // Availability: CLIENT AND SERVER
+    // Dropdown List of strings
+    IConfigList myConfigList = ConfigManager.AddConfigList(
+        "MyListVar3",       // [REQUIRED] Variable name
+        "MyModName",        // [REQUIRED] Mod name, used for the config file name.
+        "SomeValue2",       // [REQUIRED] Default value, MUST exist in the list of values.
+        new List<string>(){ "SomeValue1", "SomeValue2", "SomeValue3" }, // [REQUIRED] List of values in the list.
+        IConfigBase.NetworkSync.NoSync, // [OPTIONAL] Which menu in the settings should it appear under?
+        IConfigBase.Category.Gameplay,  // [OPTIONAL] Whether or not it should be synced between server and clients. IGNORED for IConfigControl.
+        // [OPTIONAL] Predicate/Validation for a new value, returning false stops Var.Value from being changed. 
+        (newValue) => 
+        { 
+            return ValidateChoice(newValue); 
+        },
+        // [OPTIONAL] Called whenever the value is sucessfully updated.
+        () =>                           
+        {
+            LuaCsSetup.PrintCsMessage($"Value updated! Now: {myConfigList.Value}") 
+        }
+    );
+    
+    // Availability: CLIENT AND SERVER
+    // Displays as a Slider in the Settings Menu: Gameplay Tab 
+    // Creates a limited range variable, only available as INT or FLOAT.    
+    // FOR FLOAT: IConfigRangeFloat => ConfigManager.AddConfigRangeFloat() 
+    IConfigRangeInt icri = ConfigManager.AddConfigRangeInt(
+        "TestEntry04",  // [REQUIRED] Variable name
+        "ModdingTK",    // [REQUIRED] Mod name, used for the config file name.
+        10,             // [REQUIRED] Default value.
+        0,              // [REQUIRED] Minimum value.
+        20,             // [REQUIRED] Maximum value.
+        21              // [REQUIRED] Steps on the Slider. Should be ((Max - Min)/IncrementPerStep) + 1
+    );
+    
+    // Availability: CLIENT ONLY
+    // Creates a Key/Mouse Bind in the Settings Menu: Controls Tab
+    IControlConfig myKeybind = ConfigManage.AddConfigKeyOrMouseBind(
+        "MyListVar4",           // [REQUIRED] Variable name
+        "MyModName",            // [REQUIRED] Mod name, used for the config file name.
+        new KeyOrMouse(Keys.C), // [REQUIRED] Default value. Use the "MouseButton" Enum for mouse binds.
+        // [OPTIONAL] Called whenever the value is sucessfully updated.
+        () =>                           
+        {
+            LuaCsSetup.PrintCsMessage($"Value updated! Now: {myKeybind.GetStringValue()}") 
+        }   
+    );
+}
+```
