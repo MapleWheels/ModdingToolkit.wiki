@@ -41,7 +41,7 @@ root-folder:
 - For the CLIENT project: Define the constant `CLIENT` in the *Define Constants* section.
 - For the SERVER project: Define the constant `SERVER` in the *Define Constants* section.
 
-6. Create and add the following;
+6. Create and add the following to the projects;
 - Folder `<MyModName>/CSharp/Client` as LINKED FOLDER to `WindowsClient` project.
 - Folder `<MyModName>/CSharp/Shared` as LINKED FOLDER to BOTH projects.
 - Folder `<MyModName>/CSharp/Server` as LINKED FOLDER to `WindowsServer` project.
