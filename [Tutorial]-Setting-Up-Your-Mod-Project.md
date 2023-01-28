@@ -3,10 +3,10 @@
 This section is primarily intended for CSharp mod developers. However, even Lua developers can take advantages of some of the features here, so I recommend reading through it.
 
 #### Part 1: General Setup
-1. Download a copy of the latest [Release Assemblies](https://github.com/MapleWheels/ModdingToolkit/releases) package.  
+1. Download a copy of the latest `Refs.zip` from [Release Assemblies](https://github.com/MapleWheels/ModdingToolkit/releases) package.  
 
-2. Create a CSharp Solution in the IDE of your choice (Visual Studio Community if you aren't sure) with two projects, one for the Client and one for the Server. 
-- This project should be setup as described in the [CsForBarotrauma](https://evilfactory.github.io/LuaCsForBarotrauma/cs-docs/html/index.html) documentation. If you aren't sure, make the projects a `.NET Core Library` targeting `.NET 6`. 
+2. Create a CSharp Solution in the IDE (Integrated Development Environment) of your choice (Visual Studio Community if you aren't sure) with two projects, one for the Client and one for the Server. 
+- This project should be setup as described in the [CsForBarotrauma](https://evilfactory.github.io/LuaCsForBarotrauma/cs-docs/html/index.html) documentation. If you aren't sure, make the projects a `.NET/.NET Core Class Library` and then after select`.NET 6` as the platform SDK version. 
 - **IMPORTANT**: Do *NOT* create this project in your Barotrauma's `LocalMods` folder! There are some tricks that we will use to make working from elsewhere easier.
 - **IMPORTANT**: Make sure your `/CSharp/..` mod folder is *INSIDE* of a containing folder with all of your mods' files and *OUTSIDE* of any of the Project folders (ie. `WindowsClient` and `WindowsServer`). this will be important later. The project.csproj files and folders don't matter, all that matters is that all of the mods' files are under one folder separated away.
 - An example directory:
