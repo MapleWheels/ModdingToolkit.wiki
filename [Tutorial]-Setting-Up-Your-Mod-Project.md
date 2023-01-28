@@ -31,7 +31,7 @@ root-folder:
 - Add the `DedicatedServer.dll` and the `Server/NetScriptAssembly.dll` to your **Server** project.
 - Add all other `.dll` assemblies to both projects.
 
-4. In the Project Settings for Both Project:
+4. In the Project Settings for Both Projects:
 - Change the assembly name to be `<YourModName>.plugin`. This is required for .NET's Assembly Security Protocol.
 - Under the *Debug* AND *Release* Build Configuration, change the Platform Target from `Any CPU` to `x64`.
 
