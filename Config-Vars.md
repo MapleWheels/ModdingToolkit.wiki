@@ -225,7 +225,7 @@ class MyConfig
         string filePath = System.IO.Path.Combine(
             ConfigManager.BaseConfigDir,                    // The base location where all config data is stored.
             Utils.IO.SanitizePath(config.ModName),          // The name of your mod as a container-folder.
-            Utils.IO.SanitizeFileName(profileName) + ".xml" // The name of your profile + ".xml" will load => ./Config/MyMod/<profilename>.xml
+            Utils.IO.SanitizeFileName(profileName) + ".xml" // The name of your profile + ".xml" = will load => ./Config/MyMod/<profilename>.xml
         );
         
         // load and apply to all mod cvars
@@ -240,7 +240,7 @@ class MyMod : IAssemblyPlugin
     
     void Initialize()
     {
-        ActiveConfig = new();   // That's it, we're done.    
+        ActiveConfig = new();     
     }
     
     void OnLoadCompleted()
