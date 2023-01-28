@@ -6,9 +6,11 @@ This section is primarily intended for CSharp mod developers. However, even Lua 
 1. Download a copy of the latest `Refs.zip` from [Release Assemblies](https://github.com/MapleWheels/ModdingToolkit/releases) package.  
 
 2. Create a CSharp Solution in the IDE (Integrated Development Environment) of your choice (Visual Studio Community if you aren't sure) with two projects, one for the Client and one for the Server. 
-- This project should be setup as described in the [CsForBarotrauma](https://evilfactory.github.io/LuaCsForBarotrauma/cs-docs/html/index.html) documentation. If you aren't sure, make the projects a `.NET/.NET Core Class Library` and then after select`.NET 6` as the platform SDK version. 
+- **IMPORTANT**: Make sure you do NOT select 
 - **IMPORTANT**: Do *NOT* create this project in your Barotrauma's `LocalMods` folder! There are some tricks that we will use to make working from elsewhere easier.
 - **IMPORTANT**: Make sure your `/CSharp/..` mod folder is *INSIDE* of a containing folder with all of your mods' files and *OUTSIDE* of any of the Project folders (ie. `WindowsClient` and `WindowsServer`). this will be important later. The project.csproj files and folders don't matter, all that matters is that all of the mods' files are under one folder separated away.
+- This project should be setup as described in the [CsForBarotrauma](https://evilfactory.github.io/LuaCsForBarotrauma/cs-docs/html/index.html) documentation. If you aren't sure, make the projects a `.NET/.NET Core Class Library` and then after select`.NET 6` as the platform SDK/Framework version. 
+- NOTE: By default under Visual Studio, if you go to `File -> New -> Project...`, during the `Configure New Project` window, it will default to `Create New Solution`, you must change this to `Add to Solution`.
 - An example directory:
 ```md
 root-folder:
@@ -24,14 +26,14 @@ root-folder:
     ./<MyModName>.sln
 ```
 
-3. Add the DLL files from the folder to your projects as *Dependencies/References* as per the below:
+3. Add the DLL files from the `Refs.zip` to your projects as *Dependencies/References* as per the below:
 - Add the `Barotrauma.dll` and the `Client/NetScriptAssembly.dll` to your **Client** project AND;
 - Add the `DedicatedServer.dll` and the `Server/NetScriptAssembly.dll` to your **Server** project.
 - Add all other `.dll` assemblies to both projects.
 
 4. In the Project Settings:
-- For both projects: Change the assembly name to be `<YourModName>.plugin`. This is required for .NET's Assembly Security Protocol.
-- For both projects: Under the *Debug* AND *Release* Build Configuration, change the Platform Target from `Any CPU` to `x64`.
+- Change the assembly name to be `<YourModName>.plugin`. This is required for .NET's Assembly Security Protocol.
+- Under the *Debug* AND *Release* Build Configuration, change the Platform Target from `Any CPU` to `x64`.
 
 5. In the Project Settings:
 - For the CLIENT project: Define the constant `CLIENT` in the *Define Constants* section.
