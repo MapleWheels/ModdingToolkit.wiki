@@ -38,6 +38,7 @@ root-folder:
 - Under the *Debug* AND *Release* Build Configuration, change the Platform Target from `Any CPU` to `x64`.
 
 5. In the Project Settings:
+- NOTE: Visual Studio Community has these settings under `Project Settings -> Build -> General: Conditional compilation symbols`.
 - For the CLIENT project: Define the constant `CLIENT` in the *Define Constants* section.
 - For the SERVER project: Define the constant `SERVER` in the *Define Constants* section.
 
