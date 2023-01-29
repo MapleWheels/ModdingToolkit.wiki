@@ -85,12 +85,12 @@ So this is the part that makes life a dream. I've noticed that people tend to no
 
 For us, we are going to make it *copy files upon a successful build*. This means that only when your code doesn't have errors, it'll copy. If you are new, I would recommend vising the tutorial link to MSBuild above.
 
-1. In your Solution, right-click on your *Projects (.csproj)* and hit `Edit.csproj`. This should open the file into your editor where you can edit the XML for it.
+1. In your Solution, for each project, right-click on your *Projects (.csproj)* and hit `Edit.csproj/Edit Project File`. This should open the file into your editor where you can edit the XML for it.
 
 2. At the bottom of the file, *BEFORE* the closing tag `</Project>`, paste the following in while replacing:
-- `BARO_DEBUG_LOCALMODS_YOURMODFOLDER` with the folder path you COPIED in Part 2, Step 7. If you skipped Part 2, do what Step 7 of it says in your Steam installation of Barotrauma. **IMPORTANT** The folder path must end with a `\`!
+- `BARO_DEBUG_LOCALMODS_YOURMODFOLDER` with the folder path you COPIED in Part 2, Step 7. If you skipped Part 2, do what Step 7 of it says in your Steam installation of Barotrauma. **IMPORTANT**: The folder path must end with a `\`!
 - `MY_MOD_SRC_FOLDERNAME` with the name of the `<MyModName>` folder from Part 1, Step 2. basically, this should point to the folder that contains all of your mod files. $(SolutionDir) is a property/variable for MSBuild that gets the location folder of the `.sln` file and our mod files are stored there under `/<MyModName>`.
-- **IMPORTANT** There is a slight bit more that needs to be done to this command if you are using the [Assembly Plugin](https://github.com/MapleWheels/ModdingToolkit/wiki/Assembly-Plugins) system so it copes the plugin .dll from `/WindowsClient/bin` and `/WindowsServer/bin` to the LocalMods folder.
+- **IMPORTANT** There is a slight bit more that needs to be done to this command if you are using the [Assembly Plugin](https://github.com/MapleWheels/ModdingToolkit/wiki/Assembly-Plugins) system so it copies the plugin .dll from `/WindowsClient/bin` and `/WindowsServer/bin` to the LocalMods folder.
 
 ```xml
 <PropertyGroup>
@@ -120,16 +120,16 @@ So, this is the ever-so-slightly annoying caveat to using MSBuild tasks. You nee
 msbuild -t:CopyFiles
 ```
 
-This will automatically build the project for you and copy all files on succes into your local mods folder.
+This will now automatically copy all files into your local mods folder.
 
 *If you are getting the error* that 'msbuild' is not recognized, you'll need to add it to your Enviornmental Variables as described in this [article](https://debajmecrm.com/how-to-resolve-msbuild-is-not-recognized-as-internal-or-external-command-error-in-visual-studio-code/).
 
 
 #### Final Part 5: Adding Launch Configurations for Debug-Mode Barotrauma Client and Server to the IDE.
 
-This part makes life very easy. It'll let you start the Debug Client and the Debug Dedicated Server and the Debug build of Baro has a fast-join-lobby button for the Localhost. 
+This part makes life very easy. It'll let you start the Debug Client and the Debug Dedicated Server from your IDE and the Debug build of Baro has a fast-join-lobby button for the Localhost. 
 - Use the file path location you copied earlier.
-- **IMPORTANT**: You need to point this to your `Barotrauma.dll` (NOT the EXE!) for the client and `DedicatedServer.dll` for the server. Using the .dll will give you much more debugging capabilities since the asembly will be run under `dotnet watch`. 
+- **IMPORTANT**: You need to point this to your `Barotrauma.dll` (NOT the EXE!) for the client and `DedicatedServer.dll` for the server. Using the .dll will give you much more debugging capabilities since the assembly will be run under `dotnet watch` automatically. 
 
 - For [Jetbrains Rider IDE](https://www.jetbrains.com/help/rider/Run_Debug_Configuration.html#envvars-progargs) (what I use).
 - For [Visual Studio 2022](https://learn.microsoft.com/en-us/visualstudio/debugger/project-settings-for-csharp-debug-configurations-dotnetcore?view=vs-2022#launch-profile-net-core-net-5) IDE.
