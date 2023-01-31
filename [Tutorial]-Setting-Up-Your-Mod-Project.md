@@ -46,9 +46,9 @@ This will give us a debug build of LuaCsForBarotrauma. A debug build gives us ac
 7. Right-click on each of them and hit `Build Project`. This will create a debug build for us to use.\
 -- This debug build will now exist in `./Barotrauma/bin/DebugXXX/net6.0/` where `XXX` is your Solution choice. IE. `./Barotrauma/bin/DebugWindows/net6.0`.
 
-7. Navigate into this folder and then into `/LocalMods`.\
+8. Navigate into this folder and then into `/LocalMods`.\
  -- CREATE a folder with the name of your mod.\
- -- COPY the path to this directory and save it in a sticky note or .txt file. We will be using it shortly.
+ -- COPY the path to this directory (with your mod) and save it in a sticky note or .txt file. We will be using it shortly.
 
 ---
 #### Part 3: Setting up MSBuild to Copy Files into Local Mods.
@@ -71,7 +71,7 @@ This will give us a debug build of LuaCsForBarotrauma. A debug build gives us ac
         <GenerateDocumentationFile>False</GenerateDocumentationFile>
     </PropertyGroup>
     ```
-4. Change `ModDeployDir`'s value to path to your mod's folder in the `/LocalMods` folder for LuaCsForBarotrauma. This was the line that we copied in `Part 2, Step 7`.
+4. Change `ModDeployDir`'s value to path to your mod's folder in the `/LocalMods` folder for LuaCsForBarotrauma. This was the line that we copied in `Part 2, Step 8`.
 
 5. Change the `RunMode` value based on when you want the Client plugin to run (Standard = Only if Mod Enabled, Forced = Always).
 
