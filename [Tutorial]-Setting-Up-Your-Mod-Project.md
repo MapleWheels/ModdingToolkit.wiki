@@ -1,15 +1,14 @@
 ## For Developers : Setting Up Your CS Project for Development
 
-This section is primarily intended for CSharp mod developers. At the end of this project, you will be setup to run `Assembly Plugins` and/or standard [LuaCsForBarotrauma]() mods. 
 
 ---
 #### Part 1: General Setup
 
-1. Download [Visual Studio 2022](). You may use another version of VS. However, it must support `.NET 6` as a platform/SDK target and there is no guarantee that the project will function as expected, although there should be little issue. 
+1. Download [Visual Studio 2022](https://visualstudio.microsoft.com/vs/). You may use another version of VS. However, it must support `.NET 6` as a platform/SDK target and there is no guarantee that the project will function as expected, although there should be little issue. 
 
 2. Download the following\
- -- [Refs.zip](): This contains all references used in the project.\
- -- [VSProjectSkeleton](): This contains the skeleton project that we will be using as the basis for this tutorial. Most things that need to setup have already been done.
+ -- [Refs.zip](https://github.com/MapleWheels/ModdingToolkit/releases): This contains all references used in the project. Choose the one from the latest release.\
+ -- [VSProjectSkeleton](https://github.com/MapleWheels/ModdingToolkit/releases/tag/VSProjectSkeleton_1.0): This contains the skeleton project that we will be using as the basis for this tutorial. Most things that need to setup have already been done.
 
 3. Extract the VS Project Skeleton to a folder that you are working out of.\
  -- IMPORTANT: This folder should NOT be in your Barotrauma/Luatrama local mods folder!
