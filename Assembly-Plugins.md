@@ -3,7 +3,7 @@
 Unlike LuaCsForBarotrauma, the Assembly Loading System allows you to ship compiled assemblies/.dlls with your Steam Workshop addon.
 
 Benefits:
-- Allows the use of the ```[assembly: IgnoreAccessChecksTo()]``` attribute which allows you to bypass access restrictions (ie. private members) without reflection! All you need is a publicized assembly, which is included in the `Refs.zip` from a release.
+- Allows the use of the ```[assembly: IgnoresAccessChecksTo("Barotrauma")]``` / ```[assembly: IgnoresAccessChecksTo("DedicatedServer")]``` attribute which allows you to bypass access restrictions (ie. private members) without reflection! All you need is a publicized assembly, which is included in the `Refs.zip` from a release.
 - Enhanced debugging since your IDE can link the assembly error to your code directly, showing you where your errors are.
 - Breakpoints and other IDE features work.
 - Allows you to ship your own dependencies! Have a Nuget package or library you want to use? Just include it in the same folder as your mod's dll. 

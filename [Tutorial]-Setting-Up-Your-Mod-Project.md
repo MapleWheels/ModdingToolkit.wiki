@@ -82,13 +82,11 @@ This will give us a debug build of LuaCsForBarotrauma. A debug build gives us ac
     <Target Name="CopyFiles" AfterTargets="Build" />
    
    ```
-
 ---
 #### Final Part 4: Adding Launch Configurations for Debug-Mode Barotrauma Client and Server to the IDE.
 
 This part makes life very easy. It'll let you start the Debug Client and the Debug Dedicated Server from your IDE and the Debug build of Baro has a fast-join-lobby button for the Localhost. 
 - Use the file path location you copied earlier.
-- **IMPORTANT**: You need to point this to your `Barotrauma.dll` (NOT the EXE!) for the client and `DedicatedServer.dll` for the server. Using the .dll will give you much more debugging capabilities since the assembly will be run under `dotnet watch` automatically. 
 
 - For [Jetbrains Rider IDE](https://www.jetbrains.com/help/rider/Run_Debug_Configuration.html#envvars-progargs) (what I use).
 - For [Visual Studio 2022](https://learn.microsoft.com/en-us/visualstudio/debugger/project-settings-for-csharp-debug-configurations-dotnetcore?view=vs-2022#launch-profile-net-core-net-5) IDE.
